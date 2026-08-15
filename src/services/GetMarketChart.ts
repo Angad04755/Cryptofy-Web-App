@@ -4,5 +4,8 @@ export async function getCoinMarketChart (id: string) {
                 method: "GET",
             }
         );
+        if (!res.ok) {
+            throw new Error("Something went wrong")
+        }
         return res.json();
 }

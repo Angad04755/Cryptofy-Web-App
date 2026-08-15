@@ -56,7 +56,7 @@ function BookMarkList() {
 
         {/* Bookmark List */}
         <article className="flex w-full flex-col gap-4">
-          {bookmarkedCoins.map((item) => (
+          {bookmarkedCoins.map((item) => 
             <div
               key={item.id}
               className="flex w-full items-center justify-between rounded-2xl bg-white p-5 shadow-lg transition-all duration-300 hover:shadow-2xl cursor-pointer"
@@ -106,7 +106,7 @@ function BookMarkList() {
                 Remove
               </button>
             </div>
-          ))}
+          )}
         </article>
       </section>
     </main>

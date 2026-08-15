@@ -4,7 +4,7 @@ export async function searchPrices (query: string) {
                 method: "GET",
             }
         );
-        if (res.status !== 200) {
+        if (!res.ok) {
             throw new Error("Couldn't load prices")
         }
         return res.json();

@@ -168,7 +168,7 @@ const PriceList = () => {
       <div className="mx-auto px-2 py-2 sm:px-4">
         <table className="w-full border-collapse text-sm text-gray-300 sm:text-base">
           <thead className="sticky top-22 bg-white">
-            <tr className="border-b border-gray-700 text-xs uppercase tracking-wider text-gray-500">
+            <tr className="border-b border-gray-700 text-xs tracking-wider text-gray-500">
               <th className="py-3 pl-3 md:pl-5 text-left">
                 Coin
               </th>

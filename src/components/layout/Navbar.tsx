@@ -50,7 +50,7 @@ const Navbar = () => {
             <img src={Logo} width={30} height={30} alt="logo" />
 
             <span className="ml-[-8px] text-xl md:text-2xl font-bold text-cyan-900">
-              RYPTOFY
+              ryptofy
             </span>
           </div>
 

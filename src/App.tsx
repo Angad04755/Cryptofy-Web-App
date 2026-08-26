@@ -1,7 +1,7 @@
 import './App.css'
 import AppRoutes from './routes/AppRoutes'
 import { useEffect, useState } from 'react'
-import image from "./assets/no-internet-connection.png";
+import image from "./assets/no-internet-connection (1).png";
 function App() {
 const [isOnline, setIsonline] = useState(navigator.onLine);
 

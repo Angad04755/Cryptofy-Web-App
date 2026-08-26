@@ -145,14 +145,14 @@ const PriceList = () => {
   if (wsFailed) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-cyan-900">
-        <p className="bg-red-300 text-red-500 p-5">Error connecting coins</p>
+        <p className="bg-red-300 text-red-400 font-semibold p-5 rounded-lg">Error connecting coins</p>
       </main>
     )
   }
   if (!prices) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-cyan-900">
-        <p className="bg-red-300 text-red-500 p-5">Error loading coins</p>
+        <p className="bg-red-300 font-semibold text-red-400 p-5">Error loading coins</p>
       </main>
     )
   }
@@ -168,19 +168,12 @@ const PriceList = () => {
   return (
     <section className="w-full min-h-screen bg-cyan-900 text-white">
 
-      <div
-  className= "sticky top-15 z-10 bg-black/20 px-4 py-1.5 text-center text-xs backdrop-blur-lg"
->
-    <div className="flex place-content-center  gap-2">
-      <span className="h-2 w-2 animate-pulse rounded-full bg-green-200 my-auto" />
-      <span className="text-md text-green-200">Live</span>
-    </div>
-</div>
+      
 
-      <div className="mx-auto px-2 py-2 sm:px-4">
-        <table className="w-full border-collapse text-sm text-gray-300 sm:text-base">
-          <thead className="sticky top-22 bg-white">
-            <tr className="border-b border-gray-700 text-xs tracking-wider text-gray-500">
+      <div className="mx-auto container">
+        <table className="w-full border-collapse text-gray-300">
+          <thead className="sticky top-15 bg-gray-900">
+            <tr className="border-b border-gray-700 text-lg text-white">
               <th className="py-3 pl-3 md:pl-5 text-left">
                 Coin
               </th>
@@ -202,7 +195,7 @@ const PriceList = () => {
                 onClick={() =>
                   navigate(`/coin/${coin.id}`)
                 }
-                className="cursor-pointer border-b border-gray-800 transition-colors hover:bg-white/5 active:bg-white/10"
+                className="cursor-pointer border-b border-gray-800 transition-colors hover:bg-cyan-700 active:bg-cyan-800"
               >
                 <td className="py-3 pl-2 pr-2 sm:pl-4">
                   <div className="flex items-center gap-2 sm:gap-3">
@@ -215,18 +208,18 @@ const PriceList = () => {
                     />
 
                     <div className="min-w-0">
-                      <p className="truncate font-medium text-white text-sm sm:text-base">
+                      <p className="font-medium text-white text-lg sm:text-base">
                         {coin.name}
                       </p>
 
-                      <p className="text-xs uppercase text-gray-400">
+                      <p className="text-lg uppercase text-gray-200">
                         {coin.symbol}
                       </p>
                     </div>
                   </div>
                 </td>
 
-                <td className="py-3 pr-2 text-right font-semibold tabular-nums sm:pr-4">
+                <td className="py-3 pr-2 text-right font-semibold text-lg sm:pr-4">
                   $
                   {Number(
                     coin.current_price
@@ -237,7 +230,7 @@ const PriceList = () => {
                 </td>
 
                 <td
-                  className={`py-3 pr-2 text-right font-medium tabular-nums sm:pr-4 ${
+                  className={`py-3 pr-2 text-right font-medium tabular-nums sm:pr-4 text-lg ${
                     coin.price_change_percentage_24h >= 0
                       ? "text-green-200"
                       : "text-red-200"

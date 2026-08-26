@@ -1,38 +1,30 @@
+import { WifiOff } from 'lucide-react';
 import './App.css'
 import AppRoutes from './routes/AppRoutes'
-import { useEffect, useState } from 'react'
-import image from "./assets/no-internet-connection (1).png";
+import { useState, useEffect } from "react";
 function App() {
-const [isOnline, setIsonline] = useState(navigator.onLine);
+  const [isOnline, setIsOnline] = useState(navigator.onLine);
 
-useEffect(() => {
-  const handleOnline = () => {
-    setIsonline(true);
+  useEffect(() => {
+    window.addEventListener("online", () => setIsOnline(true));
+    window.addEventListener("offline", () => setIsOnline(false));
+
+    return () => {
+      window.removeEventListener("online", () => setIsOnline(true));
+      window.removeEventListener("offline", () => setIsOnline(false));
+    }
+  }, []);
+
+  if (!isOnline) {
+    return (
+      <main className="min-h-screen bg-white flex justify-center items-center">
+        <section>
+          <WifiOff size={250} className="animate-pulse text-red-500"/>
+          <p className="text-md font-semibold">Connect to internet to look into coins</p>
+        </section>
+      </main>
+    )
   }
-
-  const handleOffline = () => {
-    setIsonline(false);
-  }
-
-  window.addEventListener("online", handleOnline);
-  window.addEventListener("offline", handleOffline);
-
-  return () => {
-    window.removeEventListener("online", handleOnline);
-    window.removeEventListener("offline", handleOffline);
-  }
-}, []);
-
-if (!isOnline) {
-  return (
-    <main className='w-full min-h-screen bg-gray-100 flex justify-center items-center'>
-      <section className='p-5'>
-        <img src={image} className='w-full h-full object-cover'/>
-      </section>
-    </main>
-  )
-}
-
   return (
       <AppRoutes/>
   )

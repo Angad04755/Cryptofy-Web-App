@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { SyncLoader } from "react-spinners";
 import Footer from "../layout/Footer";
 import { GetAllPrices } from "../../services/GetAllPrices";
-
+import type { Price } from "../../types/PriceType";
 
 
 const PAGE_SIZE = 20;
@@ -13,7 +13,7 @@ const PriceList = () => {
   const navigate = useNavigate();
 
   const [currentIndex, setCurrentIndex] = useState(1);
-  const [prices, setPrices] = useState<any[]>([]);
+  const [prices, setPrices] = useState<Price[]>([]);
   const [loading, setLoading] = useState(true);
   const [wsFailed, setWsfailed] = useState(false);
   const currency = "usd";
@@ -87,6 +87,7 @@ const PriceList = () => {
 );
 
    }
+
    socket.onerror = () => {
     setWsfailed(true);
    }
@@ -95,11 +96,11 @@ const PriceList = () => {
    }
 
    return () => {
-    socket.onclose;
+    socket.close();
    }
 
-
 }, []);
+
 
   
 
@@ -141,6 +142,21 @@ const PriceList = () => {
     }
   }
 
+  if (wsFailed) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-cyan-900">
+        <p className="bg-red-300 text-red-500 p-5">Error connecting coins</p>
+      </main>
+    )
+  }
+  if (!prices) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-cyan-900">
+        <p className="bg-red-300 text-red-500 p-5">Error loading coins</p>
+      </main>
+    )
+  }
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-cyan-900">
@@ -153,16 +169,12 @@ const PriceList = () => {
     <section className="w-full min-h-screen bg-cyan-900 text-white">
 
       <div
-  className={`${wsFailed ? "text-red-200" : "text-green-200"} sticky top-15 z-10 bg-black/20 px-4 py-1.5 text-center text-xs backdrop-blur-lg`}
+  className= "sticky top-15 z-10 bg-black/20 px-4 py-1.5 text-center text-xs backdrop-blur-lg"
 >
-  {wsFailed ? (
-    <span className="animate-pulse">Connecting...</span>
-  ) : (
     <div className="flex place-content-center  gap-2">
       <span className="h-2 w-2 animate-pulse rounded-full bg-green-200 my-auto" />
-      <span className="text-md">Live</span>
+      <span className="text-md text-green-200">Live</span>
     </div>
-  )}
 </div>
 
       <div className="mx-auto px-2 py-2 sm:px-4">

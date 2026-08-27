@@ -1,48 +1,66 @@
-import type { BookMarkCoin } from "../../types/BookMarkCoin";
-import { useCallback, useState, useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { DeleteCoin } from "../../redux/slices/BookmarkSlice";
+import type { RootState, AppDispatch } from "../../redux/store";
+
 function BookMarkList() {
-  const Bookmarks: BookMarkCoin[] = JSON.parse(
-    localStorage.getItem("Bookmarked") || "[]");
-    const navigate = useNavigate();
+  const Bookmarks = useSelector(
+    (state: RootState) => state.bookmark.items
+  );
 
-    useEffect(() => {
-      window.scrollTo({top: 0, behavior: "instant"});
-    }, []);
+  const dispatch = useDispatch<AppDispatch>();
+  const navigate = useNavigate();
 
-  const [bookmarkedCoins, setBookMarkedCoins] =
-    useState<BookMarkCoin[]>(Bookmarks);
+  // Make sure we always have an array
+  const bookmarkList = Array.isArray(Bookmarks)
+    ? Bookmarks
+    : [];
 
-  const handleRemoval = useCallback((id: string) => {
-    const updatedCoins = bookmarkedCoins.filter(
-      (item) => item.id !== id
-    );
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "instant",
+    });
+  }, []);
 
+  // Sync Redux → localStorage
+  useEffect(() => {
     localStorage.setItem(
       "Bookmarked",
-      JSON.stringify(updatedCoins)
+      JSON.stringify(bookmarkList)
     );
+  }, [bookmarkList]);
 
-    setBookMarkedCoins(updatedCoins);
-  }, [bookmarkedCoins])
+  const handleRemoval = useCallback(
+    (id: string) => {
+      dispatch(DeleteCoin(id));
+    },
+    [dispatch]
+  );
 
-  if (bookmarkedCoins.length === 0) {
+  if (bookmarkList.length === 0) {
     return (
-      <main className="min-h-screen bg-cyan-900 px-4 py-10 md:px-8"> 
-      <section className="mx-auto max-w-6xl"> 
-         {/* Empty State */} 
-            <div className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl bg-white/10 px-5 text-center"> 
-            <h2 className="text-2xl font-semibold text-white"> No Bookmarked Coins </h2>
-             <p className="mt-2 text-cyan-200"> You haven't bookmarked any coins yet. </p> 
-             </div> 
-             </section> 
-             </main>
+      <main className="min-h-screen bg-cyan-900 px-4 py-10 md:px-8">
+        <section className="mx-auto max-w-6xl">
+          <div className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl bg-white/10 px-5 text-center">
+            <h2 className="text-2xl font-semibold text-white">
+              No Bookmarked Coins
+            </h2>
+
+            <p className="mt-2 text-cyan-200">
+              You haven't bookmarked any coins yet.
+            </p>
+          </div>
+        </section>
+      </main>
     );
   }
 
   return (
     <main className="min-h-screen bg-cyan-900 px-4 py-10 md:px-8">
       <section className="mx-auto max-w-6xl">
+
         {/* Heading */}
         <div className="mb-10 text-center">
           <h1 className="text-3xl font-bold text-white md:text-4xl">
@@ -56,11 +74,12 @@ function BookMarkList() {
 
         {/* Bookmark List */}
         <article className="flex w-full flex-col gap-4">
-          {bookmarkedCoins.map((item) => 
+          {bookmarkList.map((item) => (
             <div
               key={item.id}
-              className="flex w-full items-center justify-between rounded-2xl bg-white p-5 shadow-lg transition-all duration-300 hover:shadow-2xl cursor-pointer"
-            onClick={() => navigate(`/coin/${item.id}`)}>
+              className="flex w-full cursor-pointer items-center justify-between rounded-2xl bg-white p-5 shadow-lg transition-all duration-300 hover:shadow-2xl"
+              onClick={() => navigate(`/coin/${item.id}`)}
+            >
               {/* Coin Information */}
               <div className="flex items-center gap-4">
                 <img
@@ -100,13 +119,16 @@ function BookMarkList() {
 
               {/* Remove Button */}
               <button
-                onClick={() => handleRemoval(item.id)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleRemoval(item.id);
+                }}
                 className="cursor-pointer rounded-lg bg-red-500 px-4 py-2 font-medium text-white transition hover:bg-red-600"
               >
                 Remove
               </button>
             </div>
-          )}
+          ))}
         </article>
       </section>
     </main>
@@ -114,4 +136,3 @@ function BookMarkList() {
 }
 
 export default BookMarkList;
-

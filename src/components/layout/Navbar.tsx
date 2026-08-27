@@ -26,6 +26,7 @@ const Navbar = () => {
   const authenticated = useSelector(
     (state: RootState) => state.auth.authState
   );
+  const bookmarkedItems = useSelector((state: RootState) => state.bookmark.items);
 
   const handleLogout = () => {
     setShowDropdown(false);
@@ -93,6 +94,7 @@ const Navbar = () => {
             </button>
 
             {/* Bookmarks */}
+            <span className={`w-6 h-6 bg-red-400 rounded-full text-center fixed top-1 right-26 font-semibold ${bookmarkedItems.length === 0 ? "hidden" : "block"}`}>{bookmarkedItems.length}</span>
             <button
               className={`flex h-11 w-11 items-center justify-center rounded-full cursor-pointer transition-all duration-200 ${
                 location.pathname === "/bookmarks"
@@ -101,6 +103,7 @@ const Navbar = () => {
               }`}
               onClick={() => navigate("/bookmarks")}
             >
+              
               <BookmarkIcon
                 size={24}
                 color="gray"

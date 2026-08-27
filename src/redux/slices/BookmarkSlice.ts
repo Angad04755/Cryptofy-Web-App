@@ -17,7 +17,7 @@ const BookmarkSlcie = createSlice({
             state.items = [action.payload, ...state.items]
         },
         DeleteCoin: (state, action) => {
-            state.items.filter((item) => item.id !== action.payload)
+            state.items = state.items.filter((item) => item.id !== action.payload)
         }
     }
 

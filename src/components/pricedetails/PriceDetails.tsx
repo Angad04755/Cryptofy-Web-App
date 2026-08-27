@@ -7,18 +7,18 @@ import { getCoinMarketChart } from "../../services/GetMarketChart";
 import PriceChart from "./PriceChart";
 import { SyncLoader } from "react-spinners";
 import { useParams } from "react-router-dom";
-import type { BookMarkCoin } from "../../types/BookMarkCoin";
 import { BookmarkIcon } from "lucide-react";
-
+import { AddCoin } from "../../redux/slices/BookmarkSlice";
+import { useDispatch, useSelector } from "react-redux";
+import type { AppDispatch, RootState } from "../../redux/store";
 const PriceDetails = () => {
   const [coin, setCoin] = useState<CoinById | null>(null);
   const [chartPrices, setChartPrices] = useState<number[][]>([]);
   const [loading, setLoading] = useState(true);
   const [liked, setLiked] = useState(false);
   const { id } = useParams();
-
-  const BookmarkedCoins: BookMarkCoin[] = JSON.parse(
-    localStorage.getItem("Bookmarked") || "[]");
+  const dispatch = useDispatch<AppDispatch>()
+  const BookmarkedCoins = useSelector((state: RootState) => state.bookmark.items);
 
   useEffect(() => {
     if (!id) {
@@ -114,9 +114,8 @@ const PriceDetails = () => {
 
   const handleBookmark = useCallback(
   (id: string) => {
-    if (!coin) {
-      return;
-    }
+    if (!coin) return;
+
     if (liked) {
       const updatedCoins = BookmarkedCoins.filter(
         (item) => item.id !== id
@@ -128,19 +127,21 @@ const PriceDetails = () => {
         "Bookmarked",
         JSON.stringify(updatedCoins)
       );
+
+      // You should also dispatch DeleteCoin here
     } else {
-      const updatedCoins = [
-        ...BookmarkedCoins,
-        {
-          id: coin.id,
-          name: coin.name,
-          symbol: coin.symbol,
-          image: coin.image.large,
-          price: coin.market_data.current_price.usd,
-          price_change:
-            coin.market_data.price_change_percentage_24h,
-        },
-      ];
+      const newCoin = {
+        id: coin.id,
+        name: coin.name,
+        symbol: coin.symbol,
+        image: coin.image.large,
+        price: coin.market_data.current_price.usd,
+        price_change: coin.market_data.price_change_percentage_24h,
+      };
+
+      const updatedCoins = [newCoin, ...BookmarkedCoins];
+
+      dispatch(AddCoin(newCoin));
 
       setLiked(true);
 
@@ -150,7 +151,7 @@ const PriceDetails = () => {
       );
     }
   },
-  [coin, liked]
+  [coin, liked, BookmarkedCoins, dispatch]
 );
 
   if (loading) {

@@ -130,24 +130,28 @@ const PriceDetails = () => {
 
       // You should also dispatch DeleteCoin here
     } else {
-      const newCoin = {
+
+      dispatch(AddCoin({
         id: coin.id,
         name: coin.name,
         symbol: coin.symbol,
         image: coin.image.large,
         price: coin.market_data.current_price.usd,
         price_change: coin.market_data.price_change_percentage_24h,
-      };
-
-      const updatedCoins = [newCoin, ...BookmarkedCoins];
-
-      dispatch(AddCoin(newCoin));
+      }));
 
       setLiked(true);
 
       localStorage.setItem(
         "Bookmarked",
-        JSON.stringify(updatedCoins)
+        JSON.stringify([{
+        id: coin.id,
+        name: coin.name,
+        symbol: coin.symbol,
+        image: coin.image.large,
+        price: coin.market_data.current_price.usd,
+        price_change: coin.market_data.price_change_percentage_24h,
+      }, ...BookmarkedCoins])
       );
     }
   },

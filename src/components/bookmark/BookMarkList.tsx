@@ -5,7 +5,7 @@ import { DeleteCoin } from "../../redux/slices/BookmarkSlice";
 import type { RootState, AppDispatch } from "../../redux/store";
 
 function BookMarkList() {
-  const Bookmarks = useSelector(
+  const bookmarkList = useSelector(
     (state: RootState) => state.bookmark.items
   );
 
@@ -13,9 +13,7 @@ function BookMarkList() {
   const navigate = useNavigate();
 
   // Make sure we always have an array
-  const bookmarkList = Array.isArray(Bookmarks)
-    ? Bookmarks
-    : [];
+  
 
   useEffect(() => {
     window.scrollTo({

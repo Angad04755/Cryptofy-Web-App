@@ -1,8 +1,9 @@
 function Footer() {
+    const date = new Date();
     return (
-        <footer className="bg-black py-5">
-            <div className="flex justify-center text-white text-[20px] text-semibold">
-            &copy; Cryptofy 2025 - Present
+        <footer className="bg-gradient-to-r from-gray-700 to-gray-900 py-5">
+            <div className="flex place-content-center text-gray-200 text-[20px] font-bold">
+            &copy; {date.getFullYear()}, Cryptofy
             </div>
         </footer>
     )

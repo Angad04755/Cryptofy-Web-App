@@ -8,13 +8,14 @@ import PriceChart from "./PriceChart";
 import { SyncLoader } from "react-spinners";
 import { useParams } from "react-router-dom";
 import { BookmarkIcon } from "lucide-react";
-import { AddCoin } from "../../redux/slices/BookmarkSlice";
+import { AddCoin, DeleteCoin } from "../../redux/slices/BookmarkSlice";
 import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "../../redux/store";
 const PriceDetails = () => {
   const [coin, setCoin] = useState<CoinById | null>(null);
   const [chartPrices, setChartPrices] = useState<number[][]>([]);
   const [loading, setLoading] = useState(true);
+  const [days, setDays] = useState(7);
   const [liked, setLiked] = useState(false);
   const { id } = useParams();
   const dispatch = useDispatch<AppDispatch>()
@@ -61,7 +62,7 @@ const PriceDetails = () => {
 
     const fetchMarketChart = async () => {
       try {
-        const data = await getCoinMarketChart(id);
+        const data = await getCoinMarketChart(id, days);
 
         setChartPrices(data.prices ?? []);
       } catch (error) {
@@ -70,7 +71,7 @@ const PriceDetails = () => {
     };
 
     fetchMarketChart();
-  }, [id]);
+  }, [id, days]);
 
   // Binance WebSocket
   useEffect(() => {
@@ -117,11 +118,16 @@ const PriceDetails = () => {
     if (!coin) return;
 
     if (liked) {
+      
+      dispatch(DeleteCoin(id));
+
+      setLiked(false);
+
       const updatedCoins = BookmarkedCoins.filter(
         (item) => item.id !== id
       );
 
-      setLiked(false);
+
 
       localStorage.setItem(
         "Bookmarked",
@@ -142,16 +148,18 @@ const PriceDetails = () => {
 
       setLiked(true);
 
-      localStorage.setItem(
-        "Bookmarked",
-        JSON.stringify([{
+      const updatedCoins = [{
         id: coin.id,
         name: coin.name,
         symbol: coin.symbol,
         image: coin.image.large,
         price: coin.market_data.current_price.usd,
         price_change: coin.market_data.price_change_percentage_24h,
-      }, ...BookmarkedCoins])
+      }, ...BookmarkedCoins];
+
+      localStorage.setItem(
+        "Bookmarked",
+        JSON.stringify(updatedCoins)
       );
     }
   },
@@ -241,10 +249,14 @@ const PriceDetails = () => {
         </span>
 
         {/* Chart */}
-        <div className="rounded-xl p-5">
-          <p className="mb-3 text-sm text-gray-400">
-            Last 7 Days
-          </p>
+        <div className="rounded-xl">
+          <select value={days} onChange={(e) => setDays(Number(e.target.value))} className="text-gray-300 font-semibold shadow-md shadow-gray-800 px-2 py-2 rounded-xl bg-gray-800 cursor-pointer outline-none">
+          <option value={1}>1 Days</option>
+          <option value={7}>7 Days</option>
+          <option value={14}>14 Days</option>
+          <option value={30}>30 Days</option>
+          <option value={90}>90 Days</option>
+          </select>
 
           <PriceChart
             prices={chartPrices}

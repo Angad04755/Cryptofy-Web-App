@@ -1,5 +1,5 @@
-export async function getCoinMarketChart (id: string) {
-        const res = await fetch(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=usd&days=7`, 
+export async function getCoinMarketChart (id: string, days: number) {
+        const res = await fetch(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=usd&days=${days}`, 
             {
                 method: "GET",
             }

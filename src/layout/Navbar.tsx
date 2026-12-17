@@ -1,4 +1,4 @@
-import Logo from "../../assets/Logo.png";
+import Logo from "../assets/Logo.png";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   Bitcoin,
@@ -10,9 +10,9 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { login } from "../../redux/slices/AuthSlice";
-import type { RootState } from "../../redux/store";
-import LoginModal from "../auth/LoginModal";
+import { login } from "../redux/slices/AuthSlice";
+import type { RootState } from "../redux/store";
+import LoginModal from "../components/auth/LoginModal";
 import { toast } from "sonner";
 
 const Navbar = () => {

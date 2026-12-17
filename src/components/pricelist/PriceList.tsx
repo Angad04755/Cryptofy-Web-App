@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { SyncLoader } from "react-spinners";
-import Footer from "../layout/Footer";
+import Footer from "../../layout/Footer";
 import { GetAllPrices } from "../../services/GetAllPrices";
 import type { Price } from "../../types/PriceType";
 

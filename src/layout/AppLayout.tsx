@@ -7,11 +7,7 @@ const AppLayout = () => {
   return (
     <>
       <Navbar />
-
-      <main>
         <Outlet />
-      </main>
-
       <Footer />
     </>
   );

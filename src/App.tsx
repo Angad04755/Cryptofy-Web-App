@@ -1,9 +1,13 @@
 import './App.css'
 import routes from './routes'
 import { RouterProvider } from 'react-router-dom'
-import { Suspense } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Toaster } from "sonner";
+import { websocket } from './services/websocket';
 function App() {
+  useEffect(() => {
+    websocket()
+  }, []);
   return (
     <>
     <Suspense>
